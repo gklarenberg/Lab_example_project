@@ -79,7 +79,7 @@ ave_in_status_yes <- in_status_yes %>%
   group_by(phenophaseName, year = year(date), month = month(date)) %>% 
   summarize(ind_count = mean(ind_count))
 
-pheno_point2 <- ggplot(ave_in_status_yes, aes(mdy(paste(month, "01", year, paste = "/")), ind_count, group = phenophaseName, color = phenophaseName)) +
+pheno_point2 <- ggplot(ave_in_status_yes, aes(mdy(paste(month, "01", year, sep = "/")), ind_count, group = phenophaseName, color = phenophaseName)) +
   geom_point() +
   geom_line() +
   #geom_smooth()+
@@ -116,19 +116,19 @@ pheno_percent_points <- ggplot(in_status_yes, aes(date, percent, group = phenoph
 
 ############# 6 Save plots ####################
 
-jpeg("05_Outputs/01_pheno_stack.jpg", width = 720, height = 510)
+jpeg("05_Figures/01_pheno_stack.jpg", width = 720, height = 510)
 pheno_stack
 dev.off()
 
-jpeg("05_Outputs/02_pheno_group.jpg", width = 720, height = 510)
+jpeg("05_Figures/02_pheno_group.jpg", width = 720, height = 510)
 pheno_group
 dev.off()
 
-jpeg("05_Outputs/03_pheno_stack_percent.jpg", width = 720, height = 510)
+jpeg("05_Figures/03_pheno_stack_percent.jpg", width = 720, height = 510)
 pheno_percent_bar
 dev.off()
 
-jpeg("05_Outputs/04_pheno_point_month.jpg", width = 720, height = 510)
+jpeg("05_Figures/04_pheno_point_month.jpg", width = 720, height = 510)
 pheno_point2
 dev.off()
 

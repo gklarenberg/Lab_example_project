@@ -75,10 +75,10 @@ temp_plot2 <- ggplot(temp30_daily, aes(x = date, y = daily_temp)) +
   theme_bw()
 
 ############# 7 Save plots ####################
-jpeg("05_Outputs/05_temp_plot.jpg", width = 720, height = 504)
+jpeg("05_Figures/05_temp_plot.jpg", width = 720, height = 504)
 temp_plot1
 dev.off()
 
-jpeg("05_Outputs/06_temp_daily_plot.jpg", width = 720, height = 504)
+jpeg("05_Figures/06_temp_daily_plot.jpg", width = 720, height = 504)
 temp_plot2
 dev.off()
